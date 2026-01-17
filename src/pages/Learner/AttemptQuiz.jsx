@@ -4,9 +4,14 @@ import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
 import { quizService } from '../../services/quizService';
-import confetti from 'canvas-confetti'; // Optional fun, but I won't install extra dep unless needed. I'll skip confetti import but simulate effect if I can or just UI.
+import { useNavigate, useParams } from 'react-router-dom';
+import confetti from 'canvas-confetti';
 
-export const AttemptQuiz = ({ quizId, onBack }) => {
+export const AttemptQuiz = () => {
+    const navigate = useNavigate();
+    const { id } = useParams();
+    const quizId = id;
+
     const [quiz, setQuiz] = useState(null);
     const [answers, setAnswers] = useState({}); // { questionId: optionId }
     const [result, setResult] = useState(null);
@@ -82,7 +87,7 @@ export const AttemptQuiz = ({ quizId, onBack }) => {
             {/* Header */}
             <div className="flex items-center justify-between">
                 <button
-                    onClick={onBack}
+                    onClick={() => navigate('/learner/quiz')}
                     className="flex items-center text-slate-500 hover:text-slate-700 transition-colors"
                 >
                     <ArrowLeft className="w-4 h-4 mr-1" /> Back

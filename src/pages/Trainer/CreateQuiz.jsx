@@ -5,8 +5,13 @@ import { Input } from '../../components/ui/Input';
 import { Card } from '../../components/ui/Card';
 import { QuestionEditor } from '../../components/Quiz/QuestionEditor';
 import { quizService } from '../../services/quizService';
+import { useNavigate, useLocation } from 'react-router-dom';
 
-export const CreateQuiz = ({ onBack, initialData = null }) => {
+export const CreateQuiz = () => {
+    const navigate = useNavigate();
+    const location = useLocation();
+    const initialData = location.state?.quiz || null;
+
     const [title, setTitle] = useState(initialData?.title || '');
     const [courseId, setCourseId] = useState(initialData?.courseId || '');
     const [description, setDescription] = useState(initialData?.description || '');
@@ -103,7 +108,7 @@ export const CreateQuiz = ({ onBack, initialData = null }) => {
                 await quizService.saveQuiz(quizData);
                 alert("Quiz saved successfully!");
             }
-            onBack(); // Go back to dashboard/list
+            navigate('/trainer/quizzes'); // Go back to dashboard/list
         } catch (error) {
             console.error("Failed to save quiz", error);
             alert("Failed to save quiz. Please try again.");
@@ -115,7 +120,7 @@ export const CreateQuiz = ({ onBack, initialData = null }) => {
             <div className="mb-8 flex items-center justify-between">
                 <div>
                     <button
-                        onClick={onBack}
+                        onClick={() => navigate('/trainer/quizzes')}
                         className="flex items-center text-slate-500 hover:text-slate-700 mb-2 transition-colors"
                     >
                         <ArrowLeft className="w-4 h-4 mr-1" /> Back to Dashboard
